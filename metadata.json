@@ -1,0 +1,5 @@
+{
+  "name": "Gemini Smart Task Manager",
+  "description": "An intelligent task manager that uses Gemini to parse natural language and automatically create structured tasks with deadlines and sub-tasks. Simply type what you need to do, and let the AI handle the rest.",
+  "requestFramePermissions": []
+}
