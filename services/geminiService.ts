@@ -1,15 +1,5 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { ParsedTask } from '../types';
-
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  // In a real app, you might show a more user-friendly error or disable AI features.
-  console.error("Gemini API key not found. Please set the API_KEY environment variable.");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
 
 const taskSchema = {
   type: Type.OBJECT,
@@ -34,9 +24,14 @@ const taskSchema = {
 };
 
 export const parseTaskWithGemini = async (prompt: string): Promise<ParsedTask | null> => {
+  const API_KEY = process.env.API_KEY;
+
   if (!API_KEY) {
+    console.error("Gemini API key not found. Please set the API_KEY environment variable.");
     throw new Error("API Key not configured.");
   }
+
+  const ai = new GoogleGenAI({ apiKey: API_KEY });
   
   try {
     const response = await ai.models.generateContent({
